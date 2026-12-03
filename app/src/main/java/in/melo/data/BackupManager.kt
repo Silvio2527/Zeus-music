@@ -45,7 +45,7 @@ class BackupManager(
     /** Validates the whole file before changing anything. Returns the search history to restore. */
     suspend fun restore(content: String): List<Music> {
         val root = JSONObject(content)
-        require(root.optString("format") == FORMAT) { "Not a Melo backup" }
+        require(root.optString("format") == FORMAT) { "Not a Zeus Music backup" }
         // A backup must not silently change this installation's privacy choice.
         val restoredSettings = AppSettings.fromJson(root.getJSONObject("settings"))
             .copy(analyticsEnabled = settings.settings.value.analyticsEnabled)
